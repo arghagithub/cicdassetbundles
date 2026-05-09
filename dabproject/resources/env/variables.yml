@@ -1,0 +1,6 @@
+variables:
+  catalog_name:
+    description: The ID of an existing cluster.
+    default: cicdassetbundles
+  schema_name:
+    default: dlt_schema
