@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    injestion_assetbundles:
+      name: injestion_assetbundles
+      tasks:
+        - task_key: injestion
+          notebook_task:
+            notebook_path: ../../src/notebooks/injestion.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog_name}
+            source: WORKSPACE
+          environment_key: injestion_environment
+      queue:
+        enabled: true
+      environments:
+        - environment_key: injestion_environment
+          spec:
+            environment_version: "5"
+      performance_target: PERFORMANCE_OPTIMIZED
